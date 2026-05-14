@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CGPA Calculator | SANJAI S J</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+
+<body>
+
+    <!-- BACKGROUND BLUR CIRCLES -->
+    <div class="bg-circle one"></div>
+    <div class="bg-circle two"></div>
+
+    <!-- HEADER -->
+    <header>
+
+        <h1>
+            <i class="fa-solid fa-graduation-cap"></i>
+            CGPA Calculator
+        </h1>
+
+        <p>
+            Calculate your CGPA instantly with smart analytics,
+            modern UI, and live performance tracking.
+        </p>
+
+    </header>
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- TOP ACTIONS -->
+        <div class="top-actions">
+
+            <button onclick="addRow()">
+                <i class="fa-solid fa-plus"></i>
+                Add Subject
+            </button>
+
+            <button onclick="calculateCGPA()">
+                <i class="fa-solid fa-calculator"></i>
+                Calculate CGPA
+            </button>
+
+            <button onclick="clearAll()">
+                <i class="fa-solid fa-trash"></i>
+                Clear All
+            </button>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Subject</th>
+                        <th>Grade</th>
+                        <th>Credits</th>
+                        <th>Points</th>
+                        <th>Action</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="subjectTable">
+
+                    <tr>
+
+                        <td>
+                            <input type="text"
+                            placeholder="Enter Subject Name"
+                            class="subject-name">
+                        </td>
+
+                        <td>
+
+                            <select class="grade" onchange="updatePoints(this)">
+
+                                <option value="">Select Grade</option>
+
+                                <option value="10">S</option>
+                                <option value="9">A+</option>
+                                <option value="8">A</option>
+                                <option value="7">B+</option>
+                                <option value="6.5">B</option>
+                                <option value="6">C+</option>
+                                <option value="5">C</option>
+
+                                <option value="0">U</option>
+                                <option value="0">SA</option>
+                                <option value="0">WC</option>
+
+                            </select>
+
+                        </td>
+
+                        <td>
+                            <input type="number"
+                            class="credit"
+                            placeholder="Credits"
+                            min="1"
+                            oninput="liveCalculate()">
+                        </td>
+
+                        <td class="point-display">
+                            -
+                        </td>
+
+                        <td>
+                            <button class="delete-btn"
+                            onclick="deleteRow(this)">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- RESULT SECTION -->
+        <section class="result-section">
+
+            <div class="result-card">
+
+                <h2>Your CGPA</h2>
+
+                <div class="cgpa-circle">
+
+                    <div class="circle-inner">
+
+                        <h1 id="result">
+                            0.00
+                        </h1>
+
+                        <span>CGPA</span>
+
+                    </div>
+
+                </div>
+
+                <p id="motivation">
+                    Start Strong 🚀
+                </p>
+
+            </div>
+
+            <!-- ANALYTICS -->
+            <div class="analytics">
+
+                <div class="analytic-box">
+                    <h3>Total Credits</h3>
+                    <p id="totalCredits">0</p>
+                </div>
+
+                <div class="analytic-box">
+                    <h3>Subjects</h3>
+                    <p id="totalSubjects">0</p>
+                </div>
+
+                <div class="analytic-box">
+                    <h3>Failed</h3>
+                    <p id="failedSubjects">0</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- GRADE CARD -->
+        <section class="grade-card">
+
+            <h2>
+                <i class="fa-solid fa-book"></i>
+                Grade Reference
+            </h2>
+
+            <div class="grade-grid">
+
+                <div>S = 10</div>
+                <div>A+ = 9</div>
+                <div>A = 8</div>
+                <div>B+ = 7</div>
+
+                <div>B = 6.5</div>
+                <div>C+ = 6</div>
+                <div>C = 5</div>
+
+                <div>U / SA / WC = 0</div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <hr>
+
+        <p>
+            © 2026 SANJAI S J • Designed & Developed with ❤️
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        function addRow(){
+
+            let table = document.getElementById("subjectTable");
+
+            let row = document.createElement("tr");
+
+            row.innerHTML = `
+
+                <td>
+                    <input type="text"
+                    placeholder="Enter Subject Name"
+                    class="subject-name">
+                </td>
+
+                <td>
+
+                    <select class="grade"
+                    onchange="updatePoints(this)">
+
+                        <option value="">Select Grade</option>
+
+                        <option value="10">S</option>
+                        <option value="9">A+</option>
+                        <option value="8">A</option>
+                        <option value="7">B+</option>
+                        <option value="6.5">B</option>
+                        <option value="6">C+</option>
+                        <option value="5">C</option>
+
+                        <option value="0">U</option>
+                        <option value="0">SA</option>
+                        <option value="0">WC</option>
+
+                    </select>
+
+                </td>
+
+                <td>
+                    <input type="number"
+                    class="credit"
+                    placeholder="Credits"
+                    min="1"
+                    oninput="liveCalculate()">
+                </td>
+
+                <td class="point-display">
+                    -
+                </td>
+
+                <td>
+                    <button class="delete-btn"
+                    onclick="deleteRow(this)">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </td>
+
+            `;
+
+            table.appendChild(row);
+        }
+
+        function deleteRow(button){
+
+            let row = button.parentElement.parentElement;
+
+            row.remove();
+
+            calculateCGPA();
+        }
+
+        function updatePoints(select){
+
+            let row = select.parentElement.parentElement;
+
+            let pointCell = row.querySelector(".point-display");
+
+            if(select.value !== ""){
+
+                pointCell.innerText = select.value;
+
+            }
+
+            else{
+
+                pointCell.innerText = "-";
+            }
+
+            liveCalculate();
+        }
+
+        function calculateCGPA(){
+
+            let grades =
+            document.querySelectorAll(".grade");
+
+            let credits =
+            document.querySelectorAll(".credit");
+
+            let totalPoints = 0;
+            let totalCredits = 0;
+
+            let failed = 0;
+
+            for(let i = 0; i < grades.length; i++){
+
+                let grade =
+                parseFloat(grades[i].value);
+
+                let credit =
+                parseFloat(credits[i].value);
+
+                if(!isNaN(grade) && !isNaN(credit)){
+
+                    totalPoints += grade * credit;
+
+                    totalCredits += credit;
+
+                    if(grade === 0){
+
+                        failed++;
+                    }
+                }
+            }
+
+            let cgpa = 0;
+
+            if(totalCredits > 0){
+
+                cgpa =
+                totalPoints / totalCredits;
+            }
+
+            document.getElementById("result")
+            .innerText = cgpa.toFixed(2);
+
+            document.getElementById("totalCredits")
+            .innerText = totalCredits;
+
+            document.getElementById("totalSubjects")
+            .innerText = grades.length;
+
+            document.getElementById("failedSubjects")
+            .innerText = failed;
+
+            let message = "";
+
+            if(cgpa >= 9){
+
+                message =
+                "Outstanding Performance 🚀";
+
+            }
+
+            else if(cgpa >= 8){
+
+                message =
+                "Excellent Work 🔥";
+
+            }
+
+            else if(cgpa >= 7){
+
+                message =
+                "Good Job 💯";
+
+            }
+
+            else if(cgpa >= 6){
+
+                message =
+                "Nice Effort ✨";
+            }
+
+            else if(cgpa > 0){
+
+                message =
+                "Keep Improving 💪";
+            }
+
+            else{
+
+                message =
+                "Start Strong 🚀";
+            }
+
+            document.getElementById("motivation")
+            .innerText = message;
+
+            saveData();
+        }
+
+        function liveCalculate(){
+
+            calculateCGPA();
+        }
+
+        function clearAll(){
+
+            document.getElementById("subjectTable")
+            .innerHTML = "";
+
+            addRow();
+
+            calculateCGPA();
+
+            localStorage.clear();
+        }
+
+        function saveData(){
+
+            let rows = [];
+
+            document
+            .querySelectorAll("#subjectTable tr")
+            .forEach(row => {
+
+                let subject =
+                row.querySelector(".subject-name").value;
+
+                let grade =
+                row.querySelector(".grade").value;
+
+                let credit =
+                row.querySelector(".credit").value;
+
+                rows.push({
+                    subject,
+                    grade,
+                    credit
+                });
+
+            });
+
+            localStorage.setItem(
+                "cgpaData",
+                JSON.stringify(rows)
+            );
+        }
+
+        function loadData(){
+
+            let saved =
+            JSON.parse(
+                localStorage.getItem("cgpaData")
+            );
+
+            if(saved && saved.length > 0){
+
+                document.getElementById(
+                "subjectTable").innerHTML = "";
+
+                saved.forEach(data => {
+
+                    addRow();
+
+                    let rows =
+                    document.querySelectorAll(
+                    "#subjectTable tr");
+
+                    let last =
+                    rows[rows.length - 1];
+
+                    last.querySelector(
+                    ".subject-name").value =
+                    data.subject;
+
+                    last.querySelector(
+                    ".grade").value =
+                    data.grade;
+
+                    last.querySelector(
+                    ".credit").value =
+                    data.credit;
+
+                    updatePoints(
+                    last.querySelector(".grade"));
+                });
+            }
+
+            calculateCGPA();
+        }
+
+        loadData();
+
+    </script>
+
+</body>
+</html>

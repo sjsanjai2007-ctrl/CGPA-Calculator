@@ -1,0 +1,579 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    color:white;
+
+    background:
+    radial-gradient(circle at top left,#00d9ff20,transparent 25%),
+    radial-gradient(circle at bottom right,#8b5cf620,transparent 25%),
+    linear-gradient(135deg,#020617,#0f172a,#050816);
+}
+
+/* BACKGROUND */
+
+.bg-circle{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(120px);
+    z-index:-1;
+}
+
+.bg-circle.one{
+    width:300px;
+    height:300px;
+    background:#00d9ff40;
+    top:-100px;
+    left:-100px;
+}
+
+.bg-circle.two{
+    width:350px;
+    height:350px;
+    background:#8b5cf640;
+    bottom:-120px;
+    right:-100px;
+}
+
+/* HEADER */
+
+header{
+    text-align:center;
+    padding:60px 20px 30px;
+}
+
+header h1{
+    font-size:4rem;
+    font-weight:800;
+    letter-spacing:1px;
+
+    background:linear-gradient(to right,#ffffff,#00d9ff);
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    background-clip:text;
+    color:transparent;
+}
+
+header h1 i{
+    margin-right:12px;
+}
+
+header p{
+    margin-top:18px;
+    color:#cbd5e1;
+    font-size:1.1rem;
+    max-width:700px;
+    margin-inline:auto;
+    line-height:1.8;
+}
+
+/* MAIN */
+
+main{
+    width:92%;
+    max-width:1200px;
+    margin:20px auto 50px;
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+
+    border-radius:30px;
+
+    padding:35px;
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,0.35);
+}
+
+/* TOP BUTTONS */
+
+.top-actions{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+button{
+    border:none;
+    outline:none;
+    cursor:pointer;
+
+    padding:15px 28px;
+
+    border-radius:18px;
+
+    background:
+    linear-gradient(135deg,#29d6ff,#8b5cf6);
+
+    color:white;
+
+    font-size:1rem;
+    font-weight:600;
+
+    transition:0.35s ease;
+
+    box-shadow:
+    0 0 18px rgba(41,214,255,0.25);
+}
+
+button i{
+    margin-right:8px;
+}
+
+button:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 0 24px rgba(41,214,255,0.45);
+}
+
+/* TABLE */
+
+.table-container{
+    overflow-x:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    overflow:hidden;
+    border-radius:24px;
+}
+
+th{
+    background:rgba(0,217,255,0.12);
+
+    color:#00e5ff;
+
+    padding:22px;
+
+    font-size:1.1rem;
+    font-weight:600;
+
+    border-right:
+    1px solid rgba(255,255,255,0.1);
+}
+
+th:last-child{
+    border-right:none;
+}
+
+td{
+    background:rgba(255,255,255,0.03);
+
+    padding:18px;
+
+    border-top:
+    1px solid rgba(255,255,255,0.05);
+
+    border-right:
+    1px solid rgba(255,255,255,0.05);
+
+    transition:0.3s ease;
+}
+
+tr:hover td{
+    background:rgba(255,255,255,0.06);
+}
+
+td:last-child{
+    border-right:none;
+}
+
+/* INPUTS */
+
+input,
+select{
+    width:100%;
+    padding:15px 18px;
+
+    border:none;
+    outline:none;
+
+    border-radius:16px;
+
+    background:#374151;
+
+    color:white;
+
+    font-size:1rem;
+
+    transition:0.3s ease;
+}
+
+input::placeholder{
+    color:#cbd5e1;
+}
+
+select option{
+    background:#111827;
+}
+
+input:focus,
+select:focus{
+    background:rgba(255,255,255,0.12);
+
+    border:1px solid rgba(0,217,255,0.4);
+
+    box-shadow:
+    0 0 12px rgba(0,217,255,0.2);
+}
+
+/* POINT DISPLAY */
+
+.point-display{
+    text-align:center;
+    font-weight:700;
+    color:#4ade80;
+    font-size:1.1rem;
+}
+
+/* DELETE BUTTON */
+
+.delete-btn{
+    background:#ef4444;
+    padding:12px 15px;
+
+    border-radius:14px;
+
+    box-shadow:none;
+}
+
+.delete-btn:hover{
+    background:#dc2626;
+    transform:scale(1.05);
+}
+
+.delete-btn i{
+    margin:0;
+}
+
+/* RESULT SECTION */
+
+.result-section{
+    margin-top:45px;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+/* RESULT CARD */
+
+.result-card{
+    background:rgba(255,255,255,0.04);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    border-radius:30px;
+
+    padding:35px;
+
+    text-align:center;
+}
+
+.result-card h2{
+    color:#cbd5e1;
+    margin-bottom:25px;
+    font-weight:500;
+}
+
+/* CGPA CIRCLE */
+
+.cgpa-circle{
+    width:230px;
+    height:230px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:
+    conic-gradient(
+    #00d9ff,
+    #8b5cf6,
+    #00d9ff);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    animation:rotate 8s linear infinite;
+}
+
+.circle-inner{
+    width:190px;
+    height:190px;
+
+    border-radius:50%;
+
+    background:#081121;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    box-shadow:
+    inset 0 0 25px rgba(255,255,255,0.05);
+}
+
+.circle-inner h1{
+    font-size:3.3rem;
+    color:#4ade80;
+}
+
+.circle-inner span{
+    margin-top:5px;
+    color:#94a3b8;
+    letter-spacing:1px;
+}
+
+@keyframes rotate{
+
+    0%{
+        transform:rotate(0deg);
+    }
+
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+/* MOTIVATION */
+
+#motivation{
+    margin-top:25px;
+
+    color:#d1d5db;
+
+    font-size:1.1rem;
+
+    animation:fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ANALYTICS */
+
+.analytics{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+}
+
+.analytic-box{
+    background:rgba(255,255,255,0.04);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    border-radius:25px;
+
+    padding:30px;
+
+    text-align:center;
+
+    transition:0.3s ease;
+}
+
+.analytic-box:hover{
+    transform:translateY(-5px);
+
+    background:rgba(255,255,255,0.06);
+}
+
+.analytic-box h3{
+    color:#cbd5e1;
+    margin-bottom:15px;
+    font-weight:500;
+}
+
+.analytic-box p{
+    font-size:2.5rem;
+    font-weight:700;
+
+    color:#00d9ff;
+}
+
+/* GRADE CARD */
+
+.grade-card{
+    margin-top:40px;
+
+    background:rgba(255,255,255,0.04);
+
+    border:
+    1px solid rgba(255,255,255,0.08);
+
+    border-radius:30px;
+
+    padding:30px;
+}
+
+.grade-card h2{
+    margin-bottom:25px;
+    color:#ffffff;
+}
+
+.grade-card i{
+    margin-right:10px;
+    color:#00d9ff;
+}
+
+.grade-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(180px,1fr));
+
+    gap:18px;
+}
+
+.grade-grid div{
+    background:rgba(255,255,255,0.05);
+
+    padding:18px;
+
+    border-radius:18px;
+
+    text-align:center;
+
+    transition:0.3s ease;
+
+    border:
+    1px solid rgba(255,255,255,0.06);
+}
+
+.grade-grid div:hover{
+    transform:translateY(-4px);
+
+    background:rgba(255,255,255,0.08);
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:50px;
+
+    text-align:center;
+
+    padding:20px;
+
+    color:#cbd5e1;
+}
+
+footer hr{
+    border:none;
+    height:1px;
+
+    background:
+    rgba(255,255,255,0.08);
+
+    margin-bottom:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .result-section{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:768px){
+
+    header h1{
+        font-size:2.7rem;
+    }
+
+    header p{
+        font-size:0.95rem;
+    }
+
+    main{
+        width:95%;
+        padding:20px;
+    }
+
+    .top-actions{
+        flex-direction:column;
+    }
+
+    button{
+        width:100%;
+    }
+
+    table,
+    thead,
+    tbody,
+    tr,
+    td{
+        display:block;
+        width:100%;
+    }
+
+    thead{
+        display:none;
+    }
+
+    tr{
+        margin-bottom:20px;
+
+        border-radius:20px;
+
+        overflow:hidden;
+    }
+
+    td{
+        border:none;
+        padding:10px 0;
+        background:transparent;
+    }
+
+    .cgpa-circle{
+        width:180px;
+        height:180px;
+    }
+
+    .circle-inner{
+        width:145px;
+        height:145px;
+    }
+
+    .circle-inner h1{
+        font-size:2.5rem;
+    }
+
+    .analytic-box p{
+        font-size:2rem;
+    }
+}
